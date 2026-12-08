@@ -4,6 +4,8 @@ An OBS Studio plugin that puts **Twitch, Kick, YouTube, Rumble, Razo and TikTok 
 
 It's EZ Chat from [EZGG Live](https://github.com/TheMishez/EZ-Broadcast), made to work in the normal OBS Studio.
 
+**Download:** https://themishez.github.io/EZGG-Multi-Stream-Chat-Plugin/
+
 ## Two versions
 
 | | **EZGG Multi-Stream Chat** | **EZGG Multi-Stream Chat Lite** |
