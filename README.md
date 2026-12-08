@@ -12,8 +12,11 @@ It's EZ Chat from [EZGG Live](https://github.com/TheMishez/EZ-Broadcast), made t
 | Chat on stream (overlay), click a message to show it | ✓ | ✓ |
 | EZ Events dock (who followed, subbed, gifted, donated, raided) | ✓ | ✓ |
 | Follows, subs, gifts, donations and raids highlighted in chat, your box color | ✓ | ✓ |
-| Viewer count, goal bars, Starting Soon / BRB / Ending screens, webcam frame | ✓ | ✓ |
+| Combined viewer count | ✓ | ✓ |
 | **Alerts that pop up on stream** (pictures, GIFs, sounds, EZ animated alerts) | ✓ | |
+| Goal bars, Starting Soon / BRB / Ending screens, webcam frame | ✓ | |
+
+**Lite is only chat and events**, for streamers who already have their own alerts. It stays that way: new EZ Chat features are left out of Lite unless they're chat or events.
 
 Installing one replaces the other, and your settings are kept.
 
