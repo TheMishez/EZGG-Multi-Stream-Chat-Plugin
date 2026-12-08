@@ -37,7 +37,8 @@ target_include_directories(ezgg-multi-stream-chat PRIVATE
 target_compile_definitions(ezgg-multi-stream-chat PRIVATE
   UNICODE _UNICODE NOMINMAX WIN32_LEAN_AND_MEAN PLUGIN_VERSION="${PLUGIN_VERSION}")
 if(MSVC)
-  target_compile_options(ezgg-multi-stream-chat PRIVATE /W3 /utf-8 /Zc:__cplusplus /permissive-)
+  target_compile_options(ezgg-multi-stream-chat PRIVATE /W3 /utf-8 /Zc:__cplusplus /permissive-
+    "/FI${CMAKE_SOURCE_DIR}/src/msvc-compat.h")
 endif()
 
 target_link_libraries(ezgg-multi-stream-chat PRIVATE
