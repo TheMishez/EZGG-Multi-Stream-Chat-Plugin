@@ -65,6 +65,28 @@
   .meta { font-size: 12.5px; color: var(--dim); margin-top: 10px; min-height: 1.4em; }
   .needs { margin-top: 16px; font-size: 13.5px; color: var(--muted); }
 
+  .pick { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .pick > div { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; }
+  .pick h3 { margin: 0 0 4px; font-size: 18px; }
+  .pick .who { color: var(--accent); font-weight: 600; font-size: 14.5px; margin: 0 0 12px; }
+  .pick p { color: var(--muted); margin: 0 0 10px; font-size: 15px; }
+  .pick p:last-child { margin-bottom: 0; }
+  .pick b { color: var(--text); }
+  .both { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; }
+  .both h3 { margin: 0 0 10px; font-size: 18px; }
+  .both ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+  .both li { margin: 5px 0; }
+  .both b { color: var(--text); }
+
+  table.cmp { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 15px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .cmp th, .cmp td { padding: 11px 16px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .cmp tr:last-child td { border-bottom: 0; }
+  .cmp th { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); background: var(--card2); }
+  .cmp th.c, .cmp td.c { text-align: center; width: 90px; }
+  .cmp td small { display: block; color: var(--dim); font-size: 13px; margin-top: 2px; }
+  .cmp .y { color: var(--ok); font-weight: 800; }
+  .cmp .n { color: var(--dim); }
+
   .steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; margin: 0; padding: 0; }
   .steps li { counter-increment: s; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; font-size: 14.5px; color: var(--muted); }
   .steps li::before { content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 800; margin-bottom: 10px; }
@@ -80,12 +102,14 @@
   footer a { color: var(--muted); }
 
   @media (max-width: 860px) {
-    .hero .wrap, .editions { grid-template-columns: 1fr; }
+    .hero .wrap, .editions, .pick { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
     .shots { max-width: 460px; }
   }
   @media (max-width: 520px) {
     .steps { grid-template-columns: 1fr; }
+    .cmp th, .cmp td { padding: 9px 10px; }
+    .cmp th.c, .cmp td.c { width: 56px; }
     header nav { display: none; }
   }
 </style>
@@ -97,6 +121,7 @@
     <a class="brand" href="#"><img src="img/ez-mark.png" alt="EZ">Multi-Stream Chat</a>
     <nav>
       <a href="#download">Download</a>
+      <a href="#versions">Full or Lite?</a>
       <a href="#install">Install</a>
       <a href="#faq">Help</a>
       <a href="https://github.com/TheMishez/EZGG-Multi-Stream-Chat-Plugin">GitHub</a>
@@ -128,7 +153,7 @@
     <div class="editions">
       <div class="ed main">
         <h3>Multi-Stream Chat<span class="tag">FULL</span></h3>
-        <p>Chat, events and alerts on stream.</p>
+        <p>Everything in one tool: chat, events and the extras on your stream.</p>
         <ul>
           <li>EZ Chat dock: every platform in one chat</li>
           <li>EZ Events dock: every follow, sub, gift, donation and raid</li>
@@ -144,7 +169,7 @@
       </div>
       <div class="ed">
         <h3>Multi-Stream Chat<span class="tag">LITE</span></h3>
-        <p>Just chat and events, for streamers who already have alerts.</p>
+        <p>Just chat and events, for streamers who already use another alert service.</p>
         <ul>
           <li>EZ Chat dock: every platform in one chat</li>
           <li>EZ Events dock: every follow, sub, gift, donation and raid</li>
@@ -159,7 +184,53 @@
         </div>
       </div>
     </div>
-    <p class="needs">Needs <b>OBS Studio 30 or newer</b> on <b>Windows 10/11 (64-bit)</b>. Free.</p>
+    <p class="needs">Needs <b>OBS Studio 30 or newer</b> on <b>Windows 10/11 (64-bit)</b>. Free. Not sure which? <a href="#versions">See the differences</a>.</p>
+  </div>
+</section>
+
+<section id="versions">
+  <div class="wrap">
+    <h2>Full or Lite?</h2>
+    <p class="sub">Both are the same plugin and install the same way. The difference is how much they put on your stream.</p>
+
+    <div class="pick">
+      <div>
+        <h3>Full</h3>
+        <p class="who">Pick this if you want one tool for everything.</p>
+        <p>You get the <b>EZ Chat</b> and <b>EZ Events</b> docks and the <b>chat overlay</b>, plus <b>alerts on stream</b>: a pop-up whenever someone follows, subs, gifts, donates or raids. Each kind can have its own picture or GIF, colors, size and sound, or you can use the animated EZ alerts.</p>
+        <p>It also has <b>goal bars</b> (subs, follows or donations, counted across every platform), <b>Starting Soon, Be Right Back and Ending screens</b>, and a <b>webcam frame</b>.</p>
+      </div>
+      <div>
+        <h3>Lite</h3>
+        <p class="who">Pick this if you already have alerts from StreamElements, Streamlabs or another service.</p>
+        <p>You get the same <b>EZ Chat</b> and <b>EZ Events</b> docks and the same <b>chat overlay</b>, but <b>nothing pops up on your stream</b>: no alerts, no alert sounds, no goal bars or screens. Your own alerts stay the only ones, and you never get two at once.</p>
+        <p>Its settings only show what Lite has, so it stays simple. Lite is kept to chat and events for good: new features only reach Lite if they're about chat or events, never alerts.</p>
+      </div>
+    </div>
+
+    <table class="cmp">
+      <thead><tr><th>Feature</th><th class="c">Full</th><th class="c">Lite</th></tr></thead>
+      <tbody>
+        <tr><td>EZ Chat dock<small>Twitch, Kick, YouTube, Rumble, Razo and TikTok chat in one window inside OBS, with the combined viewer count</small></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+        <tr><td>EZ Events dock<small>Everyone who followed, subbed, gifted, donated or raided. Tick names off, filter, copy all the names at once</small></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+        <tr><td>Chat on stream<small>A chat overlay for a Browser source: fades out or stays and scrolls, your choice</small></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+        <tr><td>Events stand out in chat<small>Follows, subs, gifts, donations and raids in a highlighted box, in the color you pick</small></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+        <tr><td>Show a message on stream<small>Click any chat message to show it big on stream</small></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+        <tr><td>Alerts on stream<small>Pop-ups with your own pictures, GIFs, colors and sounds, or the animated EZ alerts. Replay any event as an alert</small></td><td class="c y">✓</td><td class="c n">–</td></tr>
+        <tr><td>Goal bars<small>Sub, follow and donation goals counted across every platform</small></td><td class="c y">✓</td><td class="c n">–</td></tr>
+        <tr><td>Stream screens and webcam frame<small>Starting Soon, Be Right Back and Ending screens with your socials</small></td><td class="c y">✓</td><td class="c n">–</td></tr>
+      </tbody>
+    </table>
+
+    <div class="both">
+      <h3>Both versions</h3>
+      <ul>
+        <li><b>Free</b>, for <b>OBS Studio 30 or newer</b> on Windows 10/11 (64-bit).</li>
+        <li><b>Start with OBS</b> on their own. Turn the docks on once in OBS's <b>Docks</b> menu.</li>
+        <li><b>Switch any time:</b> run the other installer. It replaces the one you have and keeps your settings, logins and event list.</li>
+        <li><b>Updates:</b> the EZ Chat dock tells you when a new version is out.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
