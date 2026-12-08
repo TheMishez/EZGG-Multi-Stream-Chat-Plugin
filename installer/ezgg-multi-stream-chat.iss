@@ -12,6 +12,9 @@
 #ifndef Edition
   #define Edition "full"
 #endif
+#ifndef MinVCRuntime
+  #define MinVCRuntime "14.40.0"
+#endif
 #if Edition == "lite"
   #define AppName "EZGG Multi-Stream Chat Lite"
   #define SetupName "EZGG-Multi-Stream-Chat-Lite-Setup"
@@ -64,3 +67,59 @@ Source: "..\build\stage\{#Edition}\ezgg-multi-stream-chat\*"; DestDir: "{app}"; 
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}"
+
+[Code]
+const
+  VCRedistURL = 'https://aka.ms/vs/17/release/vc_redist.x64.exe';
+
+// "14.44.35112" -> 14, 44, 35112
+procedure SplitVersion(S: String; var A, B, C: Integer);
+var P: Integer;
+begin
+  P := Pos('.', S); A := StrToIntDef(Copy(S, 1, P - 1), 0); Delete(S, 1, P);
+  P := Pos('.', S); B := StrToIntDef(Copy(S, 1, P - 1), 0); Delete(S, 1, P);
+  C := StrToIntDef(S, 0);
+end;
+
+// The plugin needs the Microsoft Visual C++ runtime it was built with, or newer.
+function VCRuntimeOK: Boolean;
+var
+  Key: String;
+  Installed, Major, Minor, Bld: Cardinal;
+  NA, NB, NC: Integer;
+begin
+  Result := False;
+  Key := 'SOFTWARE\Microsoft\VisualStudio\14.0\VC\Runtimes\x64';
+  if not (RegQueryDWordValue(HKLM64, Key, 'Installed', Installed) and (Installed = 1) and
+          RegQueryDWordValue(HKLM64, Key, 'Major', Major) and
+          RegQueryDWordValue(HKLM64, Key, 'Minor', Minor) and
+          RegQueryDWordValue(HKLM64, Key, 'Bld', Bld)) then
+    Exit;
+  SplitVersion('{#MinVCRuntime}', NA, NB, NC);
+  if Major <> NA then Result := Major > NA
+  else if Minor <> NB then Result := Minor > NB
+  else Result := Bld >= NC;
+end;
+
+// Installs Microsoft's current Visual C++ runtime first when this PC's is too old.
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Exe: String;
+  Code: Integer;
+begin
+  Result := '';
+  if VCRuntimeOK then Exit;
+  WizardForm.PreparingLabel.Caption := 'Installing the Microsoft Visual C++ runtime...';
+  try
+    DownloadTemporaryFile(VCRedistURL, 'vc_redist.x64.exe', '', nil);
+    Exe := ExpandConstant('{tmp}\vc_redist.x64.exe');
+    if not Exec(Exe, '/install /quiet /norestart', '', SW_HIDE, ewWaitUntilTerminated, Code) or
+       ((Code <> 0) and (Code <> 1638) and (Code <> 3010)) then
+      Result := 'Couldn''t install the Microsoft Visual C++ runtime (error ' + IntToStr(Code) + ').';
+    if Code = 3010 then NeedsRestart := True;
+  except
+    Result := 'Couldn''t download the Microsoft Visual C++ runtime.';
+  end;
+  if Result <> '' then
+    Result := Result + #13#10#13#10 + 'Install it from ' + VCRedistURL + ' and run this setup again.';
+end;

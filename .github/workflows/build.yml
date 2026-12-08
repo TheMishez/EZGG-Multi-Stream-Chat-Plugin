@@ -16,7 +16,9 @@ permissions:
 
 jobs:
   build:
-    runs-on: windows-latest
+    # Visual Studio 2022: what it builds runs with the C++ runtime most PCs
+    # already have (the installer adds it when it's older).
+    runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
 
@@ -80,8 +82,12 @@ jobs:
         shell: pwsh
         run: |
           $icon = (Resolve-Path ez-broadcast/branding/ezgg-live.ico).Path
+          # The C++ runtime the plugin needs: the one that came with this compiler
+          $vc = Split-Path -Leaf $env:VCToolsRedistDir.TrimEnd('\')
+          if ($vc -notmatch '^\d+\.\d+\.\d+$') { throw "Unexpected VCToolsRedistDir: $env:VCToolsRedistDir" }
+          Write-Host "Needs Visual C++ runtime $vc or newer"
           foreach ($ed in 'full', 'lite') {
-            iscc /DAppVersion=$env:APP_VERSION /DEdition=$ed "/DIconFile=$icon" installer\ezgg-multi-stream-chat.iss
+            iscc /DAppVersion=$env:APP_VERSION /DEdition=$ed "/DIconFile=$icon" "/DMinVCRuntime=$vc" installer\ezgg-multi-stream-chat.iss
             if ($LASTEXITCODE) { throw "installer ($ed) failed" }
           }
 
