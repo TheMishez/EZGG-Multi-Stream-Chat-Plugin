@@ -1,0 +1,98 @@
+name: Build installers
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ez_chat_ref:
+        description: "EZ-Broadcast branch, tag or commit to take EZ Chat from (default: the ref in deps.json)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version + EZ Chat source
+        id: cfg
+        shell: pwsh
+        env:
+          INPUT_REF: ${{ github.event.inputs.ez_chat_ref }}
+        run: |
+          $v = if ($env:GITHUB_REF -like 'refs/tags/v*') { $env:GITHUB_REF_NAME.TrimStart('v') } else { '0.0.0-dev' }
+          "APP_VERSION=$v" >> $env:GITHUB_ENV
+          $deps = Get-Content deps.json -Raw | ConvertFrom-Json
+          $ref = if ($env:INPUT_REF) { $env:INPUT_REF } else { $deps.ezChat.ref }
+          "repo=$($deps.ezChat.repo)" >> $env:GITHUB_OUTPUT
+          "ref=$ref" >> $env:GITHUB_OUTPUT
+
+      # EZ Chat itself lives in EZ-Broadcast (EZGG Live ships the same program)
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ steps.cfg.outputs.repo }}
+          ref: ${{ steps.cfg.outputs.ref }}
+          path: ez-broadcast
+
+      # OBS headers, Qt and the OBS release zip only change with deps.json
+      - uses: actions/cache@v4
+        with:
+          path: build/cache
+          key: downloads-${{ hashFiles('deps.json') }}
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: ez-broadcast/ez-chat/go.mod
+          cache: false # EZ Chat has no outside Go modules
+
+      - name: Test EZ Chat (Full + Lite)
+        shell: pwsh
+        working-directory: ez-broadcast/ez-chat
+        run: |
+          go vet ./...
+          go test ./...
+          go vet -tags lite ./...
+          go test -tags lite ./...
+
+      # MSVC + Windows SDK on PATH (cl, lib, dumpbin, rc, cvtres)
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build plugin + EZ Chat
+        shell: pwsh
+        run: ./scripts/build.ps1 -Version $env:APP_VERSION -EzBroadcast ez-broadcast
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Build installers
+        shell: pwsh
+        run: |
+          $icon = (Resolve-Path ez-broadcast/branding/ezgg-live.ico).Path
+          foreach ($ed in 'full', 'lite') {
+            iscc /DAppVersion=$env:APP_VERSION /DEdition=$ed "/DIconFile=$icon" installer\ezgg-multi-stream-chat.iss
+            if ($LASTEXITCODE) { throw "installer ($ed) failed" }
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EZGG-Multi-Stream-Chat-Setup
+          path: dist/*.exe
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
+          generate_release_notes: true

@@ -1,0 +1,26 @@
+#include <winver.h>
+
+1 VERSIONINFO
+ FILEVERSION @PLUGIN_VERSION_COMMAS@,0
+ PRODUCTVERSION @PLUGIN_VERSION_COMMAS@,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_DLL
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "EZGGco"
+      VALUE "FileDescription", "EZGG Multi-Stream Chat (OBS plugin)"
+      VALUE "ProductName", "EZGG Multi-Stream Chat"
+      VALUE "FileVersion", "@PLUGIN_VERSION@"
+      VALUE "ProductVersion", "@PLUGIN_VERSION@"
+      VALUE "OriginalFilename", "ezgg-multi-stream-chat.dll"
+      VALUE "LegalCopyright", "EZGGco"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

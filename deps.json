@@ -1,0 +1,11 @@
+{
+  "obs": {
+    "tag": "30.0.2",
+    "zip": "https://github.com/obsproject/obs-studio/releases/download/30.0.2/OBS-Studio-30.0.2.zip",
+    "sha256": "960c98edcafeb07a34086cda1791fb8993c8000606b2e4c5171cadcdeb0e6672"
+  },
+  "ezChat": {
+    "repo": "TheMishez/EZ-Broadcast",
+    "ref": "main"
+  }
+}
