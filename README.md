@@ -15,6 +15,10 @@ It's EZ Chat from [EZGG Live](https://github.com/TheMishez/EZ-Broadcast), made t
 | EZ Events dock (who followed, subbed, gifted, donated, raided) | ✓ | ✓ |
 | Follows, subs, gifts, donations and raids highlighted in chat, your box color | ✓ | ✓ |
 | Combined viewer count | ✓ | ✓ |
+| Overlay look: text size, dark box / faint box / text only, icons and badges on or off | ✓ | ✓ |
+| Hide bots (Nightbot, StreamElements, BotRix… or your own list) and !commands, off until you turn it on | ✓ | ✓ |
+| First-time chatters and messages that mention you highlighted in the dock | ✓ | ✓ |
+| Two YouTube streams at once (e.g. horizontal and vertical): both chats, viewers added up | ✓ | ✓ |
 | **Alerts that pop up on stream** (pictures, GIFs, sounds, EZ animated alerts) | ✓ | |
 | Goal bars, Starting Soon / BRB / Ending screens, webcam frame | ✓ | |
 
@@ -31,7 +35,7 @@ Installing one replaces the other, and your settings are kept.
 
 Needs **OBS Studio 30 or newer on Windows** (64-bit). Uninstall from Windows' **Apps** settings.
 
-**Chat on stream:** in EZ Chat's settings, copy the overlay URL and add a **Browser** source in OBS with it.
+**Chat on stream:** in EZ Chat's settings, copy the overlay URL and add a **Browser** source in OBS with it. Under **Overlay** pick the text size and background; **Bots & commands** hides bot messages (tick **Hide bot messages** to turn it on); **Highlights** marks first-time chatters and mentions in the dock.
 
 **If EZ Chat says it can't connect:** restart OBS. EZGG Live has EZ Chat built in, so if you also use EZGG Live, close it before using this plugin.
 
